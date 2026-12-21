@@ -1,0 +1,28 @@
+# External repositories
+/poky-scarthgap/
+/meta-arm-scarthgap/
+/meta-ti-scarthgap/
+
+# Yocto build directories
+/build*/
+/tmp/
+/downloads/
+/sstate-cache/
+
+# Build artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+
+# Backup files
+*.bak
+*.swp
+*~
+
+# IDE settings
+.vscode/
+.idea/

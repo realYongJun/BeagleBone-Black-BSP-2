@@ -1,0 +1,18 @@
+Yocto Project: Scarthgap (5.0 LTS)
+Target: BeagleBone Black
+Kernel: Linux 6.12
+
+[poky]
+URL: https://git.yoctoproject.org/poky
+Branch: scarthgap
+Commit: 104772c5fd0653290cbb5e4b77813343957939cc
+
+[meta-arm]
+URL: https://git.yoctoproject.org/meta-arm
+Branch: scarthgap
+Commit: 0a4b911d9fd63ab29c4532a907fae3282dbdcfe4
+
+[meta-ti]
+URL: https://git.yoctoproject.org/meta-ti
+Branch: scarthgap
+Commit: 760bcd6af8cb13cf9c56c460e4dd0fdba6ea5b79

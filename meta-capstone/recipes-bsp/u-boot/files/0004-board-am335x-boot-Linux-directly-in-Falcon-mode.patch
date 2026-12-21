@@ -1,0 +1,27 @@
+From c53697197bc20149a744501f7c3f7c822cd4359f Mon Sep 17 00:00:00 2001
+From: Lee Yongjun <jun85566@gmail.com>
+Date: Mon, 23 Nov 2026 11:43:09 +0900
+Subject: [PATCH] board: am335x: boot Linux directly in Falcon mode
+
+---
+ board/ti/am335x/board.c | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/board/ti/am335x/board.c b/board/ti/am335x/board.c
+index 4ada8b534c1..73df251b71f 100644
+--- a/board/ti/am335x/board.c
++++ b/board/ti/am335x/board.c
+@@ -256,13 +256,6 @@ int spl_start_uboot(void)
+ 		return 1;
+ #endif
+ 
+-#ifdef CONFIG_SPL_ENV_SUPPORT
+-	env_init();
+-	env_load();
+-	if (env_get_yesno("boot_os") != 1)
+-		return 1;
+-#endif
+-
+ 	return 0;
+ }
+ #endif

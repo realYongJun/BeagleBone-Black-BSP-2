@@ -1,0 +1,26 @@
+From 4b4c393a94acdfc6750118e16c0ec3958d2e0102 Mon Sep 17 00:00:00 2001
+From: Lee Yongjun <jun85566@gmail.com>
+Date: Sat, 14 Nov 2026 21:09:35 +0900
+Subject: [PATCH] configs: am335x: enable bootstage profiling
+
+Signed-off-by: Lee Yongjun <jun85566@gmail.com>
+---
+ configs/am335x_evm_defconfig | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/configs/am335x_evm_defconfig b/configs/am335x_evm_defconfig
+index 2b68902edef..f08f3f9dd4f 100644
+--- a/configs/am335x_evm_defconfig
++++ b/configs/am335x_evm_defconfig
+@@ -11,6 +11,11 @@ CONFIG_AM335X_USB0_PERIPHERAL=y
+ CONFIG_AM335X_USB1=y
+ CONFIG_SYS_BOOTM_LEN=0x1000000
+ CONFIG_SPL=y
++
++CONFIG_BOOTSTAGE=y
++CONFIG_BOOTSTAGE_REPORT=y
++CONFIG_CMD_BOOTSTAGE=y
++
+ CONFIG_TIMESTAMP=y
+ CONFIG_FIT_SIGNATURE=y
+ CONFIG_FIT_VERBOSE=y

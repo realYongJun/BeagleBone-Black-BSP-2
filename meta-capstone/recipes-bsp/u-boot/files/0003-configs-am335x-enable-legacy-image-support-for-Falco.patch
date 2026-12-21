@@ -1,0 +1,21 @@
+From a68b9f9a36a28bfdcb3d6dd8820122fb6e599387 Mon Sep 17 00:00:00 2001
+From: Lee Yongjun <jun85566@gmail.com>
+Date: Mon, 23 Nov 2026 11:40:00 +0900
+Subject: [PATCH] configs: am335x: enable legacy image support for Falcon mode
+
+---
+ configs/am335x_evm_defconfig | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/configs/am335x_evm_defconfig b/configs/am335x_evm_defconfig
+index 769359bce87..db3d3f96ced 100644
+--- a/configs/am335x_evm_defconfig
++++ b/configs/am335x_evm_defconfig
+@@ -126,3 +126,6 @@ CONFIG_WDT=y
+ # CONFIG_SPL_WDT is not set
+ CONFIG_DYNAMIC_CRC_TABLE=y
+ CONFIG_LZO=y
++
++CONFIG_LEGACY_IMAGE_FORMAT=y
++CONFIG_SPL_LEGACY_IMAGE_FORMAT=y
+\ No newline at end of file

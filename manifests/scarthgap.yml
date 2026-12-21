@@ -1,0 +1,65 @@
+header:
+  version: 14
+
+machine: beaglebone
+distro: poky
+target: core-image-minimal
+
+repos:
+  poky:
+    url: https://git.yoctoproject.org/poky
+    path: poky-scarthgap
+    branch: scarthgap
+    commit: 104772c5fd0653290cbb5e4b77813343957939cc
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-arm:
+    url: https://git.yoctoproject.org/meta-arm
+    path: meta-arm-scarthgap
+    branch: scarthgap
+    commit: 0a4b911d9fd63ab29c4532a907fae3282dbdcfe4
+    layers:
+      meta-arm-toolchain:
+      meta-arm:
+
+  meta-ti:
+    url: https://git.yoctoproject.org/meta-ti
+    path: meta-ti-scarthgap
+    branch: scarthgap
+    commit: 760bcd6af8cb13cf9c56c460e4dd0fdba6ea5b79
+    layers:
+      meta-ti-bsp:
+      meta-beagle:
+
+  capstone:
+    path: .
+    layers:
+      meta-capstone:
+
+local_conf_header:
+  capstone: |
+    EXTRA_IMAGE_FEATURES ?= "debug-tweaks"
+    USER_CLASSES ?= "buildstats"
+    PATCHRESOLVE = "noop"
+    BB_DISKMON_DIRS ??= "\
+        STOPTASKS,${TMPDIR},1G,100K \
+        STOPTASKS,${DL_DIR},1G,100K \
+        STOPTASKS,${SSTATE_DIR},1G,100K \
+        STOPTASKS,/tmp,100M,100K \
+        HALT,${TMPDIR},100M,1K \
+        HALT,${DL_DIR},100M,1K \
+        HALT,${SSTATE_DIR},100M,1K \
+        HALT,/tmp,10M,1K"
+    PACKAGECONFIG:append:pn-qemu-system-native = " sdl"
+    CONF_VERSION = "2"
+    TI_PREFERRED_BSP = "bb_org-6_12"
+    DL_DIR = "${TOPDIR}/downloads"
+    SSTATE_DIR = "${TOPDIR}/sstate-cache"
+    BB_GENERATE_MIRROR_TARBALLS = "1"
+    SRC_URI:pn-amx3-cm3 = "git://git.ti.com/processor-firmware/ti-amx3-cm3-pm-firmware.git;protocol=https;branch=ti-v4.1.y"
+    PREMIRRORS:prepend = "git://git.ti.com/processor-firmware/ti-amx3-cm3-pm-firmware.git https://software-dl.ti.com/processor-sdk-mirror/sources/ \n"
+    IMAGE_INSTALL:append = " mpu6050-driver mpu6050-app"
+    VIRTUAL-RUNTIME_dev_manager = "busybox-mdev"

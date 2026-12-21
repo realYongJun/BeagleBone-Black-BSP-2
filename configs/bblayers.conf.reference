@@ -1,0 +1,15 @@
+POKY_BBLAYERS_CONF_VERSION = "2"
+
+BBPATH = "${TOPDIR}"
+BBFILES ?= ""
+
+BBLAYERS ?= " \
+    ${TOPDIR}/../poky-scarthgap/meta \
+    ${TOPDIR}/../poky-scarthgap/meta-poky \
+    ${TOPDIR}/../poky-scarthgap/meta-yocto-bsp \
+    ${TOPDIR}/../meta-arm-scarthgap/meta-arm-toolchain \
+    ${TOPDIR}/../meta-arm-scarthgap/meta-arm \
+    ${TOPDIR}/../meta-ti-scarthgap/meta-ti-bsp \
+    ${TOPDIR}/../meta-ti-scarthgap/meta-beagle \
+    ${TOPDIR}/../meta-capstone \
+"
